@@ -4,17 +4,26 @@
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var paused = still, clock = 9, intro = still ? 1 : 0, root = document.documentElement;
   var mouse = null, tiltX = 0, tiltY = 0, tilted = false;
-  var P = window.RavePieces, small = window.matchMedia('(max-width: 820px)');
+  var P = window.RavePieces, small = window.matchMedia('(max-width: 820px)'), touch = window.matchMedia('(max-width: 820px), (hover: none)');
 
   window.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') mouse = [e.clientX, e.clientY]; }, { passive: true });
   document.addEventListener('pointerleave', function () { mouse = null; });
-  // On phones that allow it, tilting the phone moves the light.
+  // On phones that allow it, tilting the phone moves the light. The way you hold it counts as the middle, and that
+  // slowly follows you, so the light comes back when you sit up or lie down.
+  // Some laptops have a tilt sensor too. There the mouse is in charge, so only touch screens listen to it.
+  var rest = null, restAt = 0, handheld = window.matchMedia('(pointer: coarse)');
   window.addEventListener('deviceorientation', function (e) {
-    if (e.gamma === null || e.beta === null) return;
+    if (e.gamma === null || e.beta === null || !handheld.matches) return;
     if (!tilted && ask) ask.hidden = true;        // it already works, so there is nothing to ask
     tilted = true;
-    tiltX = Math.max(-1, Math.min(1, e.gamma / 30));
-    tiltY = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+    var b = e.beta * Math.PI / 180, g = e.gamma * Math.PI / 180, deg = 180 / Math.PI, now = performance.now();
+    var side = Math.asin(clamp(Math.cos(b) * Math.sin(g), -1, 1)) * deg, up = Math.atan2(Math.sin(b), Math.cos(b) * Math.cos(g)) * deg;
+    if (!rest) rest = [side, up];
+    var follow = 1 - Math.exp(-Math.min(500, now - (restAt || now)) / 7000), lift = ((up - rest[1] + 540) % 360) - 180;
+    restAt = now;
+    tiltX = clamp((side - rest[0]) / 25, -1, 1);
+    tiltY = clamp(lift / 25, -1, 1);
+    rest[0] += (side - rest[0]) * follow; rest[1] += lift * follow;
   });
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -22,7 +31,7 @@
   // Where the lamp is, seen from the middle of a box: about -1 to 1 each way. Left alone, it wanders.
   function lampFor(box, phase) {
     var t = clock + phase;
-    if (tilted) return [tiltX * 1.2, tiltY];
+    if (tilted && !mouse) return [tiltX * 1.2, tiltY];
     if (mouse) return [clamp((mouse[0] - box.left - box.width / 2) / Math.max(260, box.width / 2), -1.6, 1.6),
                        clamp((mouse[1] - box.top - box.height / 2) / Math.max(260, box.height / 2), -1.4, 1.4)];
     return [Math.sin(t * 0.45) * 0.8, Math.cos(t * 0.33) * 0.55];
@@ -361,7 +370,7 @@
 
   function drawRoom(dt) {
     if (!fleck) return;
-    var to = tilted ? [tiltX, tiltY] : mouse ? [mouse[0] / innerWidth * 2 - 1, mouse[1] / innerHeight * 2 - 1] : [Math.sin(clock * 0.3) * 0.25, -0.1];
+    var to = tilted && !mouse ? [tiltX, tiltY] : mouse ? [mouse[0] / innerWidth * 2 - 1, mouse[1] / innerHeight * 2 - 1] : [Math.sin(clock * 0.3) * 0.25, -0.1];
     var ease = dt ? Math.min(1, dt * 3) : 1;
     lean[0] += (to[0] - lean[0]) * ease; lean[1] += (to[1] - lean[1]) * ease;
     power += ((party() ? 1 : 0.16) - power) * ease;
@@ -396,9 +405,10 @@
     if (!photo) return;
     var box = photo.getBoundingClientRect();
     if (box.bottom < 0 || box.top > innerHeight) return;
+    var reach = mouse ? 0.5 : touch.matches ? 0.24 : 0.42;     // right under the mouse; on phones it stays on the chocolate
     var to = lampFor(box, 2), ease = dt ? Math.min(1, dt * 4) : 1;
     beam[0] += (clamp(to[0], -1, 1) - beam[0]) * ease; beam[1] += (clamp(to[1], -1, 1) - beam[1]) * ease;
-    shade.style.transform = 'translate(' + (beam[0] * box.width * 0.42).toFixed(1) + 'px,' + (beam[1] * box.height * 0.42).toFixed(1) + 'px)';
+    shade.style.transform = 'translate(' + (beam[0] * box.width * reach).toFixed(1) + 'px,' + (beam[1] * box.height * reach).toFixed(1) + 'px)';
   }
 
   /* ---------- House rules: the light switch, and rules that show themselves on the bar ---------- */
