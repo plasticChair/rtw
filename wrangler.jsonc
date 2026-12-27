@@ -1,0 +1,10 @@
+{
+  // Tells Cloudflare to serve this folder as a plain website.
+  // "name" must match the project name you chose in Cloudflare.
+  "name": "rave-treats-classy",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}

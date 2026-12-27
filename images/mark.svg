@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g id="mark">
+    <g transform="translate(32 17.2)"><path fill="#ffd3c2" d="M0-13 0 0-13 0z"/><path fill="#f6b9df" d="M0-13 13 0 0 0z"/><path fill="#b9b4ff" d="M13 0 0 13 0 0z"/><path fill="#8f7be0" d="M0 13-13 0 0 0z"/></g>
+    <g transform="translate(17.2 32)"><path fill="#b8ecf4" d="M0-13 0 0-13 0z"/><path fill="#c9f3d6" d="M0-13 13 0 0 0z"/><path fill="#8bb9f2" d="M13 0 0 13 0 0z"/><path fill="#7a8be6" d="M0 13-13 0 0 0z"/></g>
+    <g transform="translate(46.8 32)"><path fill="#fbe6b4" d="M0-13 0 0-13 0z"/><path fill="#ffc6b0" d="M0-13 13 0 0 0z"/><path fill="#e98fb8" d="M13 0 0 13 0 0z"/><path fill="#f3a7cf" d="M0 13-13 0 0 0z"/></g>
+    <g transform="translate(32 46.8)"><path fill="#c6c1ff" d="M0-13 0 0-13 0z"/><path fill="#a9def2" d="M0-13 13 0 0 0z"/><path fill="#6fa6e8" d="M13 0 0 13 0 0z"/><path fill="#9a7fe2" d="M0 13-13 0 0 0z"/></g>
+  </g>
+</svg>

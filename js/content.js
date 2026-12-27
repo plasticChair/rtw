@@ -46,7 +46,9 @@
       if (!line.trim()) { endPara(); endList(); return; }
       if ((m = line.match(/^(#{1,4})\s+(.+?)\s*#*$/))) {
         endPara(); endList();
-        html.push('<h' + m[1].length + '>' + inline(m[2]) + '</h' + m[1].length + '>');
+        // Keep short sentences whole, so "Tilt it. It moves." breaks between the two.
+        var title = m[2].replace(/[^.!?]+[.!?]/g, function (s) { return s.length > 16 ? s : s.replace(/(\S) /g, '$1\u00A0'); });
+        html.push('<h' + m[1].length + '>' + inline(title) + '</h' + m[1].length + '>');
       } else if ((m = line.match(/^\s*(?:([-*+])|\d+[.)])\s+(.+)$/))) {
         endPara();
         var tag = m[1] ? 'ul' : 'ol';
@@ -73,16 +75,37 @@
     });
   }
 
-  // Group each question with its answer so they stay together in columns.
-  function groupQuestions(root) {
-    var wrap = document.createElement('div'), item = null;
-    wrap.className = 'questions';
+  // Each "###" heading and what follows it becomes one flavor or one rule.
+  function groupItems(root, kind) {
+    var wrap = document.createElement('div'), item = null, words = null;
+    wrap.className = kind + '-list';
     Array.prototype.slice.call(root.children).forEach(function (el) {
       if (el.tagName === 'H3') {
-        item = document.createElement('div');
+        item = document.createElement(kind === 'flavor' ? 'article' : 'div');
+        item.className = kind;
+        words = item;
+        if (kind === 'flavor') {
+          var name = el.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          item.dataset.flavor = name;
+          var art = document.createElement('canvas');
+          art.dataset.piece = name;
+          art.setAttribute('aria-hidden', 'true');
+          words = document.createElement('div');
+          words.className = 'flavor-words';
+          item.appendChild(art);
+          item.appendChild(words);
+        }
         wrap.appendChild(item);
       }
-      if (item) item.appendChild(el);
+      if (!item) return;
+      var photo = kind === 'flavor' && el.querySelector('img');
+      if (photo) {                                      // a real photo replaces the artwork
+        item.replaceChild(photo, item.firstChild);
+        el.remove();
+        return;
+      }
+      if (el.tagName === 'P' && /^([$\u20AC\u00A3]\s?[\d.,]+|coming soon|sold out)$/i.test(el.textContent.trim())) el.className = 'price';
+      words.appendChild(el);
     });
     if (item) root.appendChild(wrap);
   }
@@ -95,7 +118,7 @@
   }
 
   if (location.protocol === 'file:') {
-    notice('To preview the site on your computer, double-click preview.bat instead of opening index.html directly.');
+    notice('To preview the site on your computer, double-click preview-classy.bat instead of opening index.html directly.');
     return;
   }
 
@@ -110,7 +133,7 @@
       el.innerHTML = html;
       el.hidden = !html;            // empty file = hidden section
       makeButtons(el);
-      if (el.classList.contains('facts')) groupQuestions(el);
+      if (el.dataset.items) groupItems(el, el.dataset.items);
     }).catch(function () { failed.push(file); });
   });
 

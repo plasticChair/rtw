@@ -1,6 +1,3 @@
-# ![Rave Treats](images/logo.png)
+Holographic chocolate for people who enjoy good vibes.
 
-
-
-[See the chocolate](#chocolate)
-
+[Meet the flavors](#flavors)

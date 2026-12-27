@@ -6,55 +6,70 @@
 
   <!-- Shown in Google results, browser tabs and link previews -->
   <title>Rave Treats | Holographic chocolate</title>
-  <meta name="description" content="Rave Treats makes holographic, magic mushroom themed chocolate. Tilt it and the colors move. Contains no psilocybin.">
+  <meta name="description" content="Holographic chocolate for people who dress up and stay out late. Ube, lychee, strawberry and more.">
   <meta property="og:title" content="Rave Treats">
-  <meta property="og:description" content="Holographic, magic mushroom themed chocolate. Contains no psilocybin.">
+  <meta property="og:description" content="Holographic chocolate for people who dress up and stay out late.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="/images/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0e0709">
+  <meta name="theme-color" content="#1d0e1b">
 
-  <link rel="icon" href="images/icon.png" type="image/png">
-  <link rel="preload" href="images/logo.png" as="image">
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="images/icon.png" type="image/png" sizes="256x256">
+  <link rel="preload" href="fonts/kalnia.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <!-- The words on this page live in the "content" folder, not in this file. -->
 
-  <canvas id="waves" aria-hidden="true"></canvas>
+  <canvas id="room" aria-hidden="true"></canvas>
 
-  <main>
-    <header class="hero">
-      <div class="hero-words" data-content="hero"><h1>Rave Treats</h1></div>
-      <div class="mushroom" aria-hidden="true"><canvas id="cap"></canvas></div>
-    </header>
+  <header class="top">
+    <a class="mark" href="#top" aria-label="Rave Treats, back to top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="images/mark.svg#mark"/></svg>
+    </a>
+    <nav aria-label="Main">
+      <a href="#flavors">Flavors</a>
+      <a href="#rules">House rules</a>
+      <a href="#rsvp">RSVP</a>
+    </nav>
+  </header>
 
-    <section id="about" class="about" data-content="about"></section>
+  <main id="top">
+    <section class="hero">
+      <h1><span>Rave</span> <span>Treats</span></h1>
+      <div class="hero-bar" aria-hidden="true"><canvas data-piece="bar"></canvas></div>
+      <div class="hero-words" data-content="hero"></div>
+    </section>
 
     <section id="chocolate" class="chocolate">
-      <div class="photo">
-        <svg class="rings" viewBox="0 0 1 1" aria-hidden="true"><path/><path/><path/></svg>
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-          <clipPath id="squiggle" clipPathUnits="objectBoundingBox"><path/></clipPath>
-        </svg>
-        <img src="images/chocolate-bars.jpg" width="1400" height="1400"
-             alt="A stack of chocolate bars with holographic shards of blue, green, gold and coral across the surface">
-      </div>
+      <img src="images/chocolate-bars.jpg" width="1400" height="1400" loading="lazy"
+           alt="A stack of chocolate bars with holographic shards of blue, green, gold and coral across the surface">
       <div class="words" data-content="chocolate"></div>
     </section>
 
-    <section id="good-to-know" class="facts" data-content="good-to-know"></section>
+    <section id="flavors" class="flavors" data-content="flavors" data-items="flavor"></section>
 
-    <section id="contact" class="contact" data-content="contact" hidden></section>
+    <section id="rules" class="rules dark">
+      <canvas data-piece="slab" aria-hidden="true"></canvas>
+      <div class="rules-words">
+        <div data-content="rules" data-items="rule"></div>
+        <button id="lights" type="button" role="switch" aria-checked="false">
+          <span class="switch" aria-hidden="true"></span><span>Lights</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="rsvp" class="rsvp" data-content="rsvp"></section>
   </main>
 
   <footer data-content="footer"></footer>
 
-  <button id="motion" type="button" aria-pressed="false">Pause motion</button>
+  <button id="motion" type="button" aria-label="Pause motion"><span aria-hidden="true"></span></button>
 
   <noscript><p class="notice">Please turn on JavaScript to see this page.</p></noscript>
   <script src="js/content.js"></script>
-  <script src="js/visuals.js"></script>
-  <script src="js/logo.js"></script>
+  <script src="js/pieces.js"></script>
+  <script src="js/stage.js"></script>
 </body>
 </html>
