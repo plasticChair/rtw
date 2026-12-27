@@ -16,11 +16,11 @@ the Rave Treats gem. To use a real photo instead, add a line like this under the
 
 ## The guest list
 
-Every bar wears the hologram. Pick who's coming.
+It's a short list by design. Everyone on it arrives in full hologram.
 
 ### Ube
 
-Purple yam with a nutty, vanilla side. Always overdressed.
+Purple yam with a vanilla heart and a nutty finish. Owns nothing casual.
 
 <!-- Price goes here -->
 
@@ -28,7 +28,7 @@ Purple yam with a nutty, vanilla side. Always overdressed.
 
 ### Lychee
 
-Floral, juicy and a terrible flirt.
+Floral, juicy and a shameless flirt. You'll replay it all the way home.
 
 <!-- Price goes here -->
 
@@ -36,7 +36,7 @@ Floral, juicy and a terrible flirt.
 
 ### Strawberry
 
-Everyone already knows them. First to arrive, last to leave.
+You think you know strawberry. Then the lights go down.
 
 <!-- Price goes here -->
 
@@ -44,6 +44,6 @@ Everyone already knows them. First to arrive, last to leave.
 
 ### Plus One
 
-Our next flavor. They're on the list, but we can't say who it is yet.
+Our next flavor, traveling under an assumed name for now.
 
 Coming soon

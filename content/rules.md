@@ -2,16 +2,16 @@
 
 ### Dim the lights
 
-One small lamp brings out more color than a bright room.
+It was made for low light. One small lamp does more for it than a chandelier.
 
 ### Tilt before you bite
 
-Go slowly. Let the person next to you have a look.
+Take your time. Let the color roll all the way across, then do it again for whoever's leaning over your shoulder.
 
-### Share it
+### Share it selectively
 
-Every bar snaps into five pieces. Handing them out is a great way to meet people.
+Every bar snaps into five pieces. That's you, plus four people who've earned it.
 
 ### Stay cool
 
-If the surface melts, the hologram melts with it.
+Heat is its only weakness. If the surface melts, the hologram goes with it.

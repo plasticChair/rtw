@@ -8,16 +8,16 @@ ingredients and allergens for every flavor.
 
 ### Is it really just chocolate?
 
-Yes. It's chocolate and flavoring in a very good outfit.
+Yes. It's chocolate and flavoring, and easily the best-dressed thing on the table.
 
 ### What's in it?
 
-Every bar contains milk. Full ingredients for each flavor go up here before orders open.
+Every bar contains milk. We'll post the full ingredients for each flavor here before orders open.
 
 ### How do I keep the shine?
 
-Store it somewhere cool, dry and dark, but not in the fridge. Hold it by the edges, because warm fingers melt the pattern.
+Keep it somewhere cool, dry and dark, but never the fridge. Hold it by the edges, like a record. Warm fingers melt the pattern.
 
-### How do I get a good photo?
+### How do I get the shot?
 
-Turn off the room lights. Have a friend hold up a phone flashlight, then tilt the bar until it catches.
+Turn off the room lights and have a friend hold up a phone flashlight. Tilt the bar until it catches. Expect to be asked where you got it.

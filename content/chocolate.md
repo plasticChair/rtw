@@ -1,3 +1,3 @@
-## Watch it shine
+## Wearing nothing but light
 
-There's no glitter on top. The pattern is molded into the chocolate itself, and it splits the light into colors that move when you do.
+There isn't a speck of glitter on it. The pattern is molded into the chocolate itself, so all that color is pure light. Move, and it changes. The person across the table isn't even seeing the same bar you are.
