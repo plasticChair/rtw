@@ -8,9 +8,9 @@ It was made for low light. One small lamp does more for it than a chandelier.
 
 Take your time. Let the color roll all the way across, then do it again for whoever's leaning over your shoulder.
 
-### Share it selectively
+### Share it
 
-Every bar snaps into five pieces. That's you, plus four people who've earned it.
+Every bar snaps into five pieces. Handing them out is a great way to meet people.
 
 ### Stay cool
 

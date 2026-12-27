@@ -1,3 +1,3 @@
-Holographic chocolate that catches the light, then catches everyone staring.
+Holographic chocolate for people who enjoy good vibes.
 
 [Meet the flavors](#flavors)

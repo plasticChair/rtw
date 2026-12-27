@@ -143,8 +143,8 @@ nav a:hover { text-decoration-color: currentColor; }
 .flavor:nth-child(4n+1), .flavor[data-flavor="ube"] { --back: var(--ube); --front: var(--pearl); }
 .flavor:nth-child(4n+2), .flavor[data-flavor="lychee"] { --back: var(--lychee); --front: var(--ink); }
 .flavor:nth-child(4n+3), .flavor[data-flavor="strawberry"] { --back: var(--strawberry); --front: #fff3f1; }
-.flavor[data-flavor="plus-one"] { --back: linear-gradient(160deg, #ffdccb, #f9cfe8 24%, #d3cdff 47%, #c4eaf8 68%, #d8f5de 86%, #ffeec9); --front: var(--ink); }
-.flavor[data-flavor="plus-one"] .button { --words: var(--pearl); }
+.flavor[data-flavor="mystery"] { --back: linear-gradient(160deg, #ffdccb, #f9cfe8 24%, #d3cdff 47%, #c4eaf8 68%, #d8f5de 86%, #ffeec9); --front: var(--ink); }
+.flavor[data-flavor="mystery"] .button { --words: var(--pearl); }
 
 /* ---------- House rules ---------- */
 

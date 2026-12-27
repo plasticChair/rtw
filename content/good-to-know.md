@@ -8,7 +8,7 @@ ingredients and allergens for every flavor.
 
 ### Is it really just chocolate?
 
-Yes. It's chocolate and flavoring, and easily the best-dressed thing on the table.
+Yes. It's just chocolate and flavoring, made by hand in small batches. The rest is light.
 
 ### What's in it?
 

@@ -7,8 +7,8 @@ when they are open. You switch between them in shop.md, which also adds the butt
 
 ### Closed
 
-A good entrance takes time, and we're still getting dressed. Doors open soon.
+Small batches take time, and ours are worth the wait. Doors open soon.
 
 ### Open
 
-Tell us who's coming and what night. We'll write back personally to confirm.
+Tell us which flavors and what night. We'll write back personally to confirm.

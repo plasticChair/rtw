@@ -9,18 +9,18 @@ PRICES: replace the "Price goes here" note with a line such as $12
 
 The order button only shows when the flavor has a price and orders are open in shop.md.
 
-Ube, Lychee, Strawberry and Plus One have their own artwork. Any other name gets
+Ube, Lychee, Strawberry and Mystery have their own artwork. Any other name gets
 the Rave Treats gem. To use a real photo instead, add a line like this under the name:
 ![Ube bar](images/ube.jpg)
 -->
 
-## The guest list
+## Flavors
 
-It's a short list by design. Everyone on it arrives in full hologram.
+Handmade in small batches, and every bar comes in full hologram.
 
 ### Ube
 
-Purple yam with a vanilla heart and a nutty finish. Owns nothing casual.
+Purple yam, mellow and creamy, with vanilla and a soft nutty finish.
 
 <!-- Price goes here -->
 
@@ -28,7 +28,7 @@ Purple yam with a vanilla heart and a nutty finish. Owns nothing casual.
 
 ### Lychee
 
-Floral, juicy and a shameless flirt. You'll replay it all the way home.
+Juicy and floral, with a hint of rose and a clean, delicate sweetness.
 
 <!-- Price goes here -->
 
@@ -36,14 +36,14 @@ Floral, juicy and a shameless flirt. You'll replay it all the way home.
 
 ### Strawberry
 
-You think you know strawberry. Then the lights go down.
+Ripe and jammy, with a bright tang that cuts through the chocolate.
 
 <!-- Price goes here -->
 
 [Order strawberry](#rsvp)
 
-### Plus One
+### Mystery
 
-Our next flavor, traveling under an assumed name for now.
+A new flavor we're still perfecting by hand. We'll reveal it soon.
 
 Coming soon
