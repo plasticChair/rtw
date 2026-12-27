@@ -17,13 +17,14 @@
   function unit(a) { var l = Math.sqrt(dot(a, a)) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
   function mul(a, k) { return [a[0] * k, a[1] * k, a[2] * k]; }
 
-  // look: { tint, gloss, film (0-1 hologram), grain (angle), ao (0-1 shade), out (point the face should look away from) }
+  // look: { tint, gloss, film (0-1 hologram), grain (angle), ao (0-1 shade), out (point the face should look away from),
+  //         part (which of the bar's five pieces it belongs to, 2 at the top to -2 at the bottom) }
   function tri(list, a, b, c, look, normals, aos) {
     var n = unit(cross(sub(b, a), sub(c, a)));
     if (look.out && dot(n, sub(a, look.out)) < 0) n = mul(n, -1);
     [a, b, c].forEach(function (p, i) {
       var q = normals ? normals[i] : n;
-      list.push(p[0], p[1], p[2], q[0], q[1], q[2], look.grain || 0, 0, look.film || 0,
+      list.push(p[0], p[1], p[2], q[0], q[1], q[2], look.grain || 0, look.part || 0, look.film || 0,
                 aos ? aos[i] : (look.ao === undefined ? 1 : look.ao),
                 look.tint[0], look.tint[1], look.tint[2], look.gloss === undefined ? 0.4 : look.gloss);
     });
@@ -56,7 +57,7 @@
         return { p: [p[0], p[1], s.z], n: [p[2] * Math.cos(s.a), p[3] * Math.cos(s.a), Math.sin(s.a)], ao: s.ao };
       });
     });
-    var look = { tint: o.tint, gloss: o.gloss };
+    var look = { tint: o.tint, gloss: o.gloss, part: o.part };
     for (i = 0; i < loops.length - 1; i++) loops[i].forEach(function (a, j) {
       var k = (j + 1) % loops[i].length, b = loops[i][k], c = loops[i + 1][j], d = loops[i + 1][k];
       tri(list, a.p, b.p, c.p, look, [a.n, b.n, c.n], [a.ao, b.ao, c.ao]);
@@ -80,7 +81,7 @@
   }
 
   // The kaleidoscope pattern: long shards bursting from a point, as on the real bars.
-  function shards(list, edge, z, cx, cy, spokes, rnd, tint) {
+  function shards(list, edge, z, cx, cy, spokes, rnd, tint, part, cover) {
     var rings = [0, 0.1, 0.23, 0.42, 0.7, 1.15], pts = rings.map(function (r, i) {
       var row = [];
       for (var s = 0; s < spokes; s++) {
@@ -91,11 +92,11 @@
       return row;
     });
     function add(a, b, c) {
-      var film = rnd() < 0.66 ? 0.55 + rnd() * 0.45 : 0, grain = rnd() * Math.PI;
+      var film = rnd() < (cover || 0.6) ? 0.55 + rnd() * 0.45 : 0, grain = rnd() * Math.PI;
       var poly = clip([a, b, c], edge);
       for (var i = 1; i < poly.length - 1; i++) {
         tri(list, [poly[0][0], poly[0][1], z], [poly[i][0], poly[i][1], z], [poly[i + 1][0], poly[i + 1][1], z],
-            { tint: tint, gloss: 0.55, film: film, grain: grain }, [[0, 0, 1], [0, 0, 1], [0, 0, 1]]);
+            { tint: tint, gloss: 0.55, film: film, grain: grain, part: part }, [[0, 0, 1], [0, 0, 1], [0, 0, 1]]);
       }
     }
     for (var i = 0; i < rings.length - 1; i++) for (var s = 0; s < spokes; s++) {
@@ -106,15 +107,32 @@
     }
   }
 
+  // Five pieces that touch along the grooves, so the bar can snap apart in the house rules.
   function bar() {
-    var list = [], rnd = random(29), tint = tone('#5e3a2b');
-    var flat = block(list, { x: 0, y: 0, hw: 0.5, hh: 1.25, corner: 0.035, z0: -0.14, z1: 0, slope: 3, round: 0.022, ao0: 0.7, ao1: 0.9, tint: tint, gloss: 0.4 });
-    for (var i = 1; i < flat.length - 1; i++) tri(list, flat[0], flat[i], flat[i + 1], { tint: tint, gloss: 0.4, ao: 0.5, out: [0, 0, -9] });
+    var list = [], rnd = random(29), tint = tone('#5f3d28');
     var bursts = [[0.12, 0.05, 11], [-0.02, 0.0, 15], [0.08, -0.17, 12], [-0.16, 0.03, 9], [-0.2, -0.1, 11]];
-    for (i = 0; i < 5; i++) {
-      var y = (2 - i) * 0.482;
-      var top = block(list, { x: 0, y: y, hw: 0.452, hh: 0.222, corner: 0.02, z0: 0, z1: 0.1, slope: 12, round: 0.014, ao0: 0.22, ao1: 1, tint: tint, gloss: 0.5 });
-      shards(list, top, 0.1, bursts[i][0], y + bursts[i][1], bursts[i][2], rnd, tint);
+    var cuts = [1.25, 0.723, 0.241, -0.241, -0.723, -1.25];
+    for (var i = 0; i < 5; i++) {
+      var part = 2 - i, y = part * 0.482, middle = (cuts[i] + cuts[i + 1]) / 2, half = (cuts[i] - cuts[i + 1]) / 2;
+      var flat = block(list, { x: 0, y: middle, hw: 0.5, hh: half, corner: 0.02, z0: -0.14, z1: 0, slope: 2, round: 0.016, ao0: 0.6, ao1: 0.85, tint: tint, gloss: 0.45, part: part });
+      for (var j = 1; j < flat.length - 1; j++) tri(list, flat[0], flat[j], flat[j + 1], { tint: tint, gloss: 0.4, ao: 0.42, out: [0, 0, -9], part: part });
+      var top = block(list, { x: 0, y: y, hw: 0.452, hh: 0.222, corner: 0.02, z0: 0, z1: 0.1, slope: 12, round: 0.014, ao0: 0.2, ao1: 1, tint: tint, gloss: 0.55, part: part });
+      shards(list, top, 0.1, bursts[i][0], y + bursts[i][1], bursts[i][2], rnd, tint, part);
+    }
+    return list;
+  }
+
+  // A flat sheet of the same pattern, for the foil lettering and the first piece of "Good to know".
+  function sheet(tint, cover, seed) {
+    var list = [], rnd = random(seed), cells = 13, edges = [];
+    var back = [[-9, -2, -0.01], [9, -2, -0.01], [9, 2, -0.01], [-9, 2, -0.01]], plain = { tint: tint, gloss: 0.5, film: cover === 1 ? 0.6 : 0, grain: 1.1 };
+    tri(list, back[0], back[1], back[2], plain);
+    tri(list, back[0], back[2], back[3], plain);
+    for (var i = 0; i <= cells; i++) edges.push([-6.5 + i + (rnd() - 0.5) * 0.5, -6.5 + i + (rnd() - 0.5) * 0.5]);
+    for (i = 0; i < cells; i++) {
+      var l = edges[i], r = edges[i + 1];
+      shards(list, [[l[0], -1.3], [r[0], -1.3], [r[1], 1.3], [l[1], 1.3]], 0,
+             (l[0] + r[0]) / 2 + (rnd() - 0.5) * 0.3, (rnd() - 0.5) * 0.9, 9 + Math.floor(rnd() * 5), rnd, tint, 0, cover);
     }
     return list;
   }
@@ -318,9 +336,15 @@
     // spin = resting angles (x, y, z), size = how much of the frame it fills, sway = how far it turns by itself
     bar:        { build: bar,        spin: [-0.24, -0.3, -0.2], size: 0.655, sway: 0.3 },
     slab:       { build: bar,        spin: [-0.5, -0.3, -0.52], size: 0.82,  sway: 0.1, shift: [0.18, 0.13, 0] },
-    ube:        { build: ube,        spin: [0.1, 0.1, 0.05],    size: 0.62,  sway: 0.3, shift: [0.1, 0, 0] },
-    lychee:     { build: lychee,     spin: [0.12, 0, 0.1],      size: 0.6,   sway: 0.35, shift: [0.04, -0.08, 0] },
-    strawberry: { build: strawberry, spin: [0.3, 0.2, 0.2],     size: 0.76,  sway: 0.4, shift: [0, 0.03, 0] },
-    gem:        { build: gem,        spin: [-0.25, 0.1, 0.785], size: 0.6,   sway: 0.5 }
+    // behind = the bar standing behind the fruit
+    ube:        { build: ube,        spin: [0.1, 0.1, 0.05],    size: 0.42,  sway: 0.3, shift: [0.16, -0.36, 0.5],
+                  behind: { spin: [-0.16, 0.3, 0.2], size: 0.62, shift: [-0.12, 0.2, -0.5] } },
+    lychee:     { build: lychee,     spin: [0.12, 0, 0.1],      size: 0.4,   sway: 0.35, shift: [-0.12, -0.4, 0.5],
+                  behind: { spin: [-0.16, -0.3, -0.17], size: 0.62, shift: [0.14, 0.2, -0.5] } },
+    strawberry: { build: strawberry, spin: [0.3, 0.2, 0.2],     size: 0.47,  sway: 0.4, shift: [0.13, -0.38, 0.5],
+                  behind: { spin: [-0.16, 0.26, 0.12], size: 0.62, shift: [-0.12, 0.2, -0.5] } },
+    foil:       { build: function () { return sheet(tone('#ffffff'), 1, 77); } },
+    pad:        { build: function () { return sheet(tone('#54321f'), 0.4, 131); } },
+    gem:        { build: gem,        spin: [-0.25, 0.1, 0.785], size: 0.5,   sway: 0.5 }
   };
 })();

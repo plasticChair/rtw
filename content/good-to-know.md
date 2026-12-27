@@ -1,24 +1,23 @@
 <!--
+Each "###" is a question. Add, change or remove as many as you like.
+Before you open orders, replace the "What's in it?" answer with your real
+ingredients and allergens for every flavor.
+-->
+
 ## Good to know
 
-### Is there psilocybin in it?
+### Is it really just chocolate?
 
-No, none. Magic mushrooms are our theme, not an ingredient. It won't get you high.
-
-### How do I get the best colors?
-
-Turn the lights off, switch on your phone flashlight, and tilt the bar slowly.
-
-### How should I store it?
-
-Somewhere cool, dry and out of the sun. If the surface melts, the hologram melts with it.
-
-TO DO before you sell any: add your real ingredients and allergens.
-Delete this note and the arrows around it, then fill in something like this:
+Yes. It's chocolate and flavoring in a very good outfit.
 
 ### What's in it?
 
-Ingredients: ...
+Every bar contains milk. Full ingredients for each flavor go up here before orders open.
 
-Contains: milk, soy ...
--->
+### How do I keep the shine?
+
+Store it somewhere cool, dry and dark, but not in the fridge. Hold it by the edges, because warm fingers melt the pattern.
+
+### How do I get a good photo?
+
+Turn off the room lights. Have a friend hold up a phone flashlight, then tilt the bar until it catches.

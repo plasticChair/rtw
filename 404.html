@@ -4,14 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found | Rave Treats</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#13090f">
   <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/kalnia.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+  <canvas id="room" aria-hidden="true"></canvas>
   <main class="lost">
-    <h1>Wrong party</h1>
+    <a class="mark" href="/" aria-label="Rave Treats home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="/images/mark.svg#mark"/></svg>
+    </a>
+    <h1 data-foil>Wrong party</h1>
     <p>That page doesn't exist.</p>
     <p><a class="button" href="/">Go to Rave Treats</a></p>
   </main>
+  <script src="/js/pieces.js"></script>
+  <script src="/js/stage.js"></script>
 </body>
 </html>

@@ -5,3 +5,10 @@
 node_modules
 wrangler.jsonc
 README.md
+
+# Left over from the first version of the site. Not used, so not published.
+images/logo.png
+js/logo.js
+js/visuals.js
+fonts/oi.woff2
+fonts/oi-license.txt

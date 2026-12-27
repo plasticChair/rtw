@@ -1,12 +1,14 @@
 <!--
-Put your real email and Instagram name in the two links below before you go live.
-To hide this section, delete everything in this file.
+The words under "Closed" show while orders are closed. The words under "Open" show
+when they are open. You switch between them in shop.md, which also adds the buttons.
 -->
 
 ## RSVP
 
-Tell us which flavors, how many bars, and what night.
+### Closed
 
-[Email your order](mailto:YOU@YOUR-EMAIL.com)
+We're still getting dressed. Doors open soon.
 
-[Find us on Instagram](https://instagram.com/YOUR-NAME)
+### Open
+
+Tell us who's coming and what night. We'll write back to confirm.

@@ -4,7 +4,10 @@ HOW TO EDIT THE FLAVORS
 Each "###" starts a new flavor. To add one, copy a whole block and change the words.
 To remove one, delete its block.
 
-The line that starts with $ is the price. All prices below are placeholders.
+PRICES: replace the "Price goes here" note with a line such as $12
+"Sold out" and "Coming soon" work too.
+
+The order button only shows when the flavor has a price and orders are open in shop.md.
 
 Ube, Lychee, Strawberry and Plus One have their own artwork. Any other name gets
 the Rave Treats gem. To use a real photo instead, add a line like this under the name:
@@ -19,7 +22,7 @@ Every bar wears the hologram. Pick who's coming.
 
 Purple yam with a nutty, vanilla side. Always overdressed.
 
-$00
+<!-- Price goes here -->
 
 [Order ube](#rsvp)
 
@@ -27,7 +30,7 @@ $00
 
 Floral, juicy and a terrible flirt.
 
-$00
+<!-- Price goes here -->
 
 [Order lychee](#rsvp)
 
@@ -35,7 +38,7 @@ $00
 
 Everyone already knows them. First to arrive, last to leave.
 
-$00
+<!-- Price goes here -->
 
 [Order strawberry](#rsvp)
 

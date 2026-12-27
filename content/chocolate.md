@@ -1,3 +1,3 @@
 ## Watch it shine
 
-The surface is holographic. Put it under a light and every color changes places.
+There's no glitter on top. The pattern is molded into the chocolate itself, and it splits the light into colors that move when you do.

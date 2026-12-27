@@ -107,7 +107,18 @@
       if (el.tagName === 'P' && /^([$\u20AC\u00A3]\s?[\d.,]+|coming soon|sold out)$/i.test(el.textContent.trim())) el.className = 'price';
       words.appendChild(el);
     });
-    if (item) root.appendChild(wrap);
+    if (!item) return;
+    root.appendChild(wrap);
+    if (kind === 'fact') {                              // the heading becomes the first piece of the bar
+      var first = document.createElement('div'), film = document.createElement('canvas'), title = root.querySelector('h2');
+      if (!title) return;
+      first.className = 'fact fact-title';
+      film.dataset.piece = 'pad';
+      film.setAttribute('aria-hidden', 'true');
+      first.appendChild(film);
+      first.appendChild(title);
+      wrap.insertBefore(first, wrap.firstChild);
+    }
   }
 
   function notice(message) {
@@ -118,7 +129,7 @@
   }
 
   if (location.protocol === 'file:') {
-    notice('To preview the site on your computer, double-click preview-classy.bat instead of opening index.html directly.');
+    notice('To preview the site on your computer, double-click preview.bat instead of opening index.html directly.');
     return;
   }
 
@@ -136,6 +147,18 @@
       if (el.dataset.items) groupItems(el, el.dataset.items);
     }).catch(function () { failed.push(file); });
   });
+
+  // content/shop.md holds settings, one "Name: value" per line. js/shop.js uses them.
+  window.RaveSettings = {};
+  jobs.push(fetch('content/shop.md', { cache: 'no-cache' }).then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.text();
+  }).then(function (src) {
+    src.replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/).forEach(function (line) {
+      var m = line.match(/^\s*(\w+)\s*:\s*(.*?)\s*$/);
+      if (m) window.RaveSettings[m[1].toLowerCase()] = m[2];
+    });
+  }).catch(function () { failed.push('content/shop.md'); }));
 
   Promise.all(jobs).then(function () {
     if (failed.length) notice('Could not load: ' + failed.join(', '));
