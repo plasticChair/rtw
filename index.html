@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Shown in Google results, browser tabs and link previews -->
+  <title>Rave Treats | Holographic chocolate</title>
+  <meta name="description" content="Rave Treats makes holographic, magic mushroom themed chocolate. Tilt it and the colors move. Contains no psilocybin.">
+  <meta property="og:title" content="Rave Treats">
+  <meta property="og:description" content="Holographic, magic mushroom themed chocolate. Contains no psilocybin.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0e0709">
+
+  <link rel="icon" href="images/icon.png" type="image/png">
+  <link rel="preload" href="images/logo.png" as="image">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- The words on this page live in the "content" folder, not in this file. -->
+
+  <canvas id="waves" aria-hidden="true"></canvas>
+
+  <main>
+    <header class="hero">
+      <div class="hero-words" data-content="hero"><h1>Rave Treats</h1></div>
+      <div class="mushroom" aria-hidden="true"><canvas id="cap"></canvas></div>
+    </header>
+
+    <section id="about" class="about" data-content="about"></section>
+
+    <section id="chocolate" class="chocolate">
+      <div class="photo">
+        <svg class="rings" viewBox="0 0 1 1" aria-hidden="true"><path/><path/><path/></svg>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <clipPath id="squiggle" clipPathUnits="objectBoundingBox"><path/></clipPath>
+        </svg>
+        <img src="images/chocolate-bars.jpg" width="1400" height="1400"
+             alt="A stack of chocolate bars with holographic shards of blue, green, gold and coral across the surface">
+      </div>
+      <div class="words" data-content="chocolate"></div>
+    </section>
+
+    <section id="good-to-know" class="facts" data-content="good-to-know"></section>
+
+    <section id="contact" class="contact" data-content="contact" hidden></section>
+  </main>
+
+  <footer data-content="footer"></footer>
+
+  <button id="motion" type="button" aria-pressed="false">Pause motion</button>
+
+  <noscript><p class="notice">Please turn on JavaScript to see this page.</p></noscript>
+  <script src="js/content.js"></script>
+  <script src="js/visuals.js"></script>
+  <script src="js/logo.js"></script>
+</body>
+</html>
